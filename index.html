@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline JSON Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Offline JSON Tool</h1>
+    <nav class="top-tabs" id="modeGroup">
+        <button class="mode-btn" data-mode="diff">JSON Diff</button>
+        <button class="mode-btn active" data-mode="format">Beautify</button>
+        <button class="mode-btn" data-mode="validate">Validate</button>
+        <button class="mode-btn" data-mode="minify">Minify</button>
+        <button class="mode-btn" data-mode="sort">Sort Keys</button>
+        <button class="mode-btn" data-mode="repair">Smart Repair</button>
+        <button class="mode-btn" data-mode="flatten">Flatten</button>
+        <button class="mode-btn" data-mode="ts">JSON → TS</button>
+        <button class="mode-btn" data-mode="csv">JSON → CSV</button>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="panel" id="inputPanel">
+        <div class="panel-header">
+            <div class="header-left">
+                <h3>Input JSON</h3>
+            </div>
+            <div class="header-right">
+                <button id="runBtn" class="run-btn"><span>▶</span> RUN</button>
+                <button id="clearBtn" class="action-btn danger-hover">🗑️ Clear</button>
+            </div>
+        </div>
+        <div id="inputStatus" class="status-indicator"></div>
+        <div class="editor-wrapper">
+            <div id="inputLineNumbers" class="line-numbers"></div>
+            <textarea id="input" placeholder="Paste JSON here..." spellcheck="false"></textarea>
+        </div>
+    </div>
+
+    <div class="panel" id="comparePanel" style="display: none;">
+        <div class="panel-header">
+            <h3>Compare With</h3>
+        </div>
+        <div id="compareStatus" class="status-indicator"></div>
+        <div class="editor-wrapper">
+            <div id="compareLineNumbers" class="line-numbers"></div>
+            <textarea id="compareInput" placeholder="Paste JSON to compare..." spellcheck="false"></textarea>
+        </div>
+    </div>
+
+    <div class="panel" id="outputPanel">
+        <div class="panel-header">
+            <h3>Output</h3>
+            <div class="panel-actions">
+                <button id="copyBtn" class="action-btn primary-hover">📋 Copy</button>
+                <button id="downloadBtn" class="action-btn">💾 Download</button>
+            </div>
+        </div>
+        <div id="outputStatus" class="status-indicator"></div>
+        <div class="editor-wrapper">
+            <div id="loadingOverlay" class="loading-overlay">
+                <div class="spinner"></div>
+            </div>
+            <div id="outputLineNumbers" class="line-numbers"></div>
+            <textarea id="output" placeholder="Result..." readonly spellcheck="false"></textarea>
+        </div>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
